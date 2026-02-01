@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Surprise</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+}
+
+/* ===== SPLIT BACKGROUND ===== */
+.background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    z-index: -2;
+}
+
+.bg-left {
+    width: 50%;
+    height: 100%;
+    background-image: url("boy.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+.bg-right {
+    width: 50%;
+    height: 100%;
+    background-image: url("girl.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+/* Dark overlay for readability */
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.25);
+    z-index: -1;
+}
+
+/* ===== CARD ===== */
+.card {
+    background: rgba(255,255,255,0.95);
+    padding: 30px;
+    border-radius: 25px;
+    text-align: center;
+    width: 350px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.panda {
+    font-size: 80px;
+}
+
+h2 {
+    min-height: 60px;
+}
+
+.buttons {
+    position: relative;
+    height: 100px;
+}
+
+button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#yes {
+    background: #ff4d6d;
+    color: white;
+}
+
+#no {
+    background: #ccc;
+    color: black;
+    position: fixed;
+    transition: 0.02s linear;
+}
+
+.hidden {
+    display: none;
+}
+
+.congrats {
+    font-size: 28px;
+    color: #ff4d6d;
+    font-weight: bold;
+}
+
+/* ===== FLOATING HEARTS ===== */
+.heart {
+    position: absolute;
+    font-size: 20px;
+    animation: float 4s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background -->
+<div class="background">
+    <div class="bg-left"></div>
+    <div class="bg-right"></div>
+</div>
+<div class="overlay"></div>
+
+<!-- Hearts -->
+<div id="hearts"></div>
+
+<!-- Card -->
+<div class="card">
+    <div class="panda">🐼❤️</div>
+    <h2 id="text"></h2>
+
+    <div class="buttons" id="buttons">
+        <button id="yes">YES</button>
+        <button id="no">NO</button>
+    </div>
+
+    <div class="congrats hidden" id="congrats">
+        HEHEEEEEEE 😭💖
+    </div>
+</div>
+
+<script>
+/* Typing text */
+const message = "PIKUUUUU BABYYYY 😗🫶, will you be my Valentine?";
+let i = 0;
+const text = document.getElementById("text");
+
+function typeText() {
+    if (i < message.length) {
+        text.textContent += message[i++];
+        setTimeout(typeText, 80);
+    }
+}
+typeText();
+
+/* NO button escape */
+const noBtn = document.getElementById("no");
+
+function moveNo() {
+    const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+noBtn.addEventListener("mouseenter", moveNo);
+
+document.addEventListener("mousemove", e => {
+    const r = noBtn.getBoundingClientRect();
+    const d = Math.hypot(
+        e.clientX - (r.left + r.width / 2),
+        e.clientY - (r.top + r.height / 2)
+    );
+    if (d < 120) moveNo();
+});
+
+/* YES button */
+document.getElementById("yes").onclick = () => {
+    buttons.classList.add("hidden");
+    text.classList.add("hidden");
+    congrats.classList.remove("hidden");
+};
+
+/* Floating hearts */
+const hearts = document.getElementById("hearts");
+setInterval(() => {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.textContent = "💖";
+    h.style.left = Math.random() * window.innerWidth + "px";
+    h.style.fontSize = 10 + Math.random() * 30 + "px";
+    h.style.animationDuration = 3 + Math.random() * 3 + "s";
+    hearts.appendChild(h);
+    setTimeout(() => h.remove(), 6000);
+}, 300);
+</script>
+
+</body>
+</html>
